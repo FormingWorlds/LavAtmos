@@ -391,8 +391,12 @@ class melt_vapor_system:
         #find initial O2 partial pressure before outgassing -> intheory we actually know this from calliope, so sould also use that output instead
         #not sure if this approach works - maybe I need to instead find the overall O-inventory
         if fO2_tries_from_last:
-            logfO2_min = np.log10(fO2_initial_guess / 1000)
-            logfO2_max = np.log10(fO2_initial_guess * 1000)
+            minfO2 = np.log10(fO2_initial_guess / 1e10)
+            maxfO2 = np.log10(fO2_initial_guess * 1e6)
+            #logfO2_min = np.log10(fO2_initial_guess / 1e10) #logfO2_min = max(-45, minfO2)
+            #logfO2_max = np.log10(fO2_initial_guess * 1e6)  #logfO2_max = min(6, maxfO2)
+            logfO2_min = max(-45, minfO2)
+            logfO2_max = min(6, maxfO2)
         else:
             logfO2_min = -45
             logfO2_max = 6
